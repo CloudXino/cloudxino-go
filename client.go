@@ -47,7 +47,6 @@ type Client struct {
 	LoadBalancers  *LoadBalancersService
 	DNS            *DNSService
 	Projects       *ProjectsService
-	APIKeys        *APIKeysService
 	SSHKeys        *SSHKeysService
 	ReservedIPs    *ReservedIPsService
 	Clusters       *ClustersService
@@ -120,7 +119,6 @@ func NewClient(token string, opts ...Option) (*Client, error) {
 	c.LoadBalancers = &LoadBalancersService{c}
 	c.DNS = &DNSService{c}
 	c.Projects = &ProjectsService{c}
-	c.APIKeys = &APIKeysService{c}
 	c.SSHKeys = &SSHKeysService{c}
 	c.ReservedIPs = &ReservedIPsService{c}
 	c.Clusters = &ClustersService{c}
