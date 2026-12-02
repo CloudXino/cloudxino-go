@@ -73,10 +73,22 @@ type BackupPolicyRequest struct {
 	KeepDays *int `json:"keep_days,omitempty"`
 }
 
+// BackupRDSRequest defines model for BackupRDSRequest.
+type BackupRDSRequest struct {
+	Name *string `json:"name,omitempty"`
+}
+
 // ChangeVPCRequest defines model for ChangeVPCRequest.
 type ChangeVPCRequest struct {
 	Reboot *bool   `json:"reboot,omitempty"`
 	VpcId  *string `json:"vpc_id,omitempty"`
+}
+
+// ConfigRequest defines model for ConfigRequest.
+type ConfigRequest struct {
+	ResetSqlMode *bool               `json:"reset_sql_mode,omitempty"`
+	SqlMode      *[]string           `json:"sql_mode,omitempty"`
+	Variables    *map[string]*string `json:"variables,omitempty"`
 }
 
 // CreateFirewallRequest defines model for CreateFirewallRequest.
@@ -145,11 +157,42 @@ type CreateProjectRequest struct {
 	Slug        *string `json:"slug,omitempty"`
 }
 
+// CreateRDSRequest defines model for CreateRDSRequest.
+type CreateRDSRequest struct {
+	DatabaseName   *string          `json:"database_name,omitempty"`
+	Engine         *string          `json:"engine,omitempty"`
+	Name           string           `json:"name"`
+	Password       *string          `json:"password,omitempty"`
+	Plan           *string          `json:"plan,omitempty"`
+	ProjectId      *string          `json:"project_id,omitempty"`
+	Region         *string          `json:"region,omitempty"`
+	Size           string           `json:"size"`
+	TrustedSources *[]TrustedSource `json:"trusted_sources,omitempty"`
+	Username       *string          `json:"username,omitempty"`
+	Version        *string          `json:"version,omitempty"`
+	VpcId          *string          `json:"vpc_id,omitempty"`
+}
+
+// CreateRegistryRequest defines model for CreateRegistryRequest.
+type CreateRegistryRequest struct {
+	Name      string  `json:"name"`
+	ProjectId *string `json:"project_id,omitempty"`
+	Region    *string `json:"region,omitempty"`
+}
+
 // CreateReservedIPRequest defines model for CreateReservedIPRequest.
 type CreateReservedIPRequest struct {
 	ProjectId *string `json:"project_id,omitempty"`
 	Region    *string `json:"region,omitempty"`
 	ServerId  *string `json:"server_id,omitempty"`
+}
+
+// CreateS3Request defines model for CreateS3Request.
+type CreateS3Request struct {
+	Name         string  `json:"name"`
+	ProjectId    *string `json:"project_id,omitempty"`
+	PublicAccess *bool   `json:"public_access,omitempty"`
+	Region       *string `json:"region,omitempty"`
 }
 
 // CreateVPCRequest defines model for CreateVPCRequest.
@@ -265,6 +308,18 @@ type LoginMethodRequest struct {
 // LoginMethodRequestLoginMethod defines model for LoginMethodRequest.LoginMethod.
 type LoginMethodRequestLoginMethod string
 
+// NewDatabase defines model for NewDatabase.
+type NewDatabase struct {
+	Name string `json:"name"`
+}
+
+// NewUser defines model for NewUser.
+type NewUser struct {
+	Access     *string `json:"access,omitempty"`
+	Encryption *string `json:"encryption,omitempty"`
+	Username   string  `json:"username"`
+}
+
 // Project defines model for Project.
 type Project struct {
 	CreatedAt   *string `json:"created_at,omitempty"`
@@ -324,6 +379,15 @@ type RestoreBackupRequest struct {
 	TargetId *string `json:"target_id,omitempty"`
 }
 
+// RestoreRDSRequest defines model for RestoreRDSRequest.
+type RestoreRDSRequest struct {
+	Name           string           `json:"name"`
+	Plan           *string          `json:"plan,omitempty"`
+	ProjectId      *string          `json:"project_id,omitempty"`
+	Size           *string          `json:"size,omitempty"`
+	TrustedSources *[]TrustedSource `json:"trusted_sources,omitempty"`
+}
+
 // RuleIn defines model for RuleIn.
 type RuleIn struct {
 	Destinations *[]string `json:"destinations,omitempty"`
@@ -350,6 +414,11 @@ type SSHKeyOut struct {
 // SSHKeyUpdate defines model for SSHKeyUpdate.
 type SSHKeyUpdate struct {
 	Name *string `json:"name,omitempty"`
+}
+
+// SendBackupRequest defines model for SendBackupRequest.
+type SendBackupRequest struct {
+	DestinationId string `json:"destination_id"`
 }
 
 // Server defines model for Server.
@@ -391,6 +460,14 @@ type ServerProgress struct {
 	Step    *string `json:"step,omitempty"`
 }
 
+// SettingsRequest defines model for SettingsRequest.
+type SettingsRequest struct {
+	MaintenanceDay  *int      `json:"maintenance_day,omitempty"`
+	MaintenanceHour *int      `json:"maintenance_hour,omitempty"`
+	ProjectId       *string   `json:"project_id,omitempty"`
+	Tags            *[]string `json:"tags,omitempty"`
+}
+
 // SnapshotMC2Request defines model for SnapshotMC2Request.
 type SnapshotMC2Request struct {
 	Name *string `json:"name,omitempty"`
@@ -409,6 +486,17 @@ type TermBuyRequest struct {
 // TermRenewalRequest defines model for TermRenewalRequest.
 type TermRenewalRequest struct {
 	NextMonths int `json:"next_months"`
+}
+
+// TrustedSource defines model for TrustedSource.
+type TrustedSource struct {
+	Id   string `json:"id"`
+	Type string `json:"type"`
+}
+
+// UpdateAccessRequest defines model for UpdateAccessRequest.
+type UpdateAccessRequest struct {
+	PublicAccess bool `json:"public_access"`
 }
 
 // UpdateFirewallRequest defines model for UpdateFirewallRequest.
@@ -439,6 +527,14 @@ type UpdateMC2Request struct {
 type UpdateProjectRequest struct {
 	Description *string `json:"description,omitempty"`
 	Name        *string `json:"name,omitempty"`
+}
+
+// UpdateRDSRequest defines model for UpdateRDSRequest.
+type UpdateRDSRequest struct {
+	Plan           *string          `json:"plan,omitempty"`
+	ReadNodes      *int             `json:"read_nodes,omitempty"`
+	Size           *string          `json:"size,omitempty"`
+	TrustedSources *[]TrustedSource `json:"trusted_sources,omitempty"`
 }
 
 // UpdateVPCRequest defines model for UpdateVPCRequest.
@@ -476,6 +572,52 @@ type ListTermOptionsV1Mc2OptionsTermsGetParamsIpType string
 // ListPvcsV1MpvcGetParams defines parameters for ListPvcsV1MpvcGet.
 type ListPvcsV1MpvcGetParams struct {
 	ProjectId *string `form:"project_id,omitempty" json:"project_id,omitempty"`
+}
+
+// ListRdsV1MrdsGetParams defines parameters for ListRdsV1MrdsGet.
+type ListRdsV1MrdsGetParams struct {
+	ProjectId *string `form:"project_id,omitempty" json:"project_id,omitempty"`
+}
+
+// GetDatabaseVersionsV1MrdsOptionsVersionsGetParams defines parameters for GetDatabaseVersionsV1MrdsOptionsVersionsGet.
+type GetDatabaseVersionsV1MrdsOptionsVersionsGetParams struct {
+	Engine string `form:"engine" json:"engine"`
+}
+
+// DeleteUserV1MrdsRdsIdUsersUsernameDeleteParams defines parameters for DeleteUserV1MrdsRdsIdUsersUsernameDelete.
+type DeleteUserV1MrdsRdsIdUsersUsernameDeleteParams struct {
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ResetUserPasswordV1MrdsRdsIdUsersUsernameResetPasswordPostParams defines parameters for ResetUserPasswordV1MrdsRdsIdUsersUsernameResetPasswordPost.
+type ResetUserPasswordV1MrdsRdsIdUsersUsernameResetPasswordPostParams struct {
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ListBucketsV1Ms3GetParams defines parameters for ListBucketsV1Ms3Get.
+type ListBucketsV1Ms3GetParams struct {
+	ProjectId *string `form:"project_id,omitempty" json:"project_id,omitempty"`
+}
+
+// ListRegistriesV1RegistriesGetParams defines parameters for ListRegistriesV1RegistriesGet.
+type ListRegistriesV1RegistriesGetParams struct {
+	ProjectId *string `form:"project_id,omitempty" json:"project_id,omitempty"`
+}
+
+// DeleteArtifactV1RegistriesRegistryIdArtifactsDeleteParams defines parameters for DeleteArtifactV1RegistriesRegistryIdArtifactsDelete.
+type DeleteArtifactV1RegistriesRegistryIdArtifactsDeleteParams struct {
+	Repository string `form:"repository" json:"repository"`
+	Digest     string `form:"digest" json:"digest"`
+}
+
+// ListArtifactsV1RegistriesRegistryIdArtifactsGetParams defines parameters for ListArtifactsV1RegistriesRegistryIdArtifactsGet.
+type ListArtifactsV1RegistriesRegistryIdArtifactsGetParams struct {
+	Repository string `form:"repository" json:"repository"`
+}
+
+// DeleteRepositoryV1RegistriesRegistryIdRepositoriesDeleteParams defines parameters for DeleteRepositoryV1RegistriesRegistryIdRepositoriesDelete.
+type DeleteRepositoryV1RegistriesRegistryIdRepositoriesDeleteParams struct {
+	Repository string `form:"repository" json:"repository"`
 }
 
 // ListReservedIpsV1ReservedIpsGetParams defines parameters for ListReservedIpsV1ReservedIpsGet.
@@ -569,11 +711,47 @@ type CreatePvcV1MpvcPostJSONRequestBody = CreatePVCRequest
 // AttachPvcV1MpvcPvcIdAttachPostJSONRequestBody defines body for AttachPvcV1MpvcPvcIdAttachPost for application/json ContentType.
 type AttachPvcV1MpvcPvcIdAttachPostJSONRequestBody = AttachPVCRequest
 
+// CreateRdsV1MrdsPostJSONRequestBody defines body for CreateRdsV1MrdsPost for application/json ContentType.
+type CreateRdsV1MrdsPostJSONRequestBody = CreateRDSRequest
+
+// RestoreBackupV1MrdsBackupsBackupIdRestorePostJSONRequestBody defines body for RestoreBackupV1MrdsBackupsBackupIdRestorePost for application/json ContentType.
+type RestoreBackupV1MrdsBackupsBackupIdRestorePostJSONRequestBody = RestoreRDSRequest
+
+// UpdateRdsV1MrdsRdsIdPatchJSONRequestBody defines body for UpdateRdsV1MrdsRdsIdPatch for application/json ContentType.
+type UpdateRdsV1MrdsRdsIdPatchJSONRequestBody = UpdateRDSRequest
+
+// BackupRdsV1MrdsRdsIdBackupsPostJSONRequestBody defines body for BackupRdsV1MrdsRdsIdBackupsPost for application/json ContentType.
+type BackupRdsV1MrdsRdsIdBackupsPostJSONRequestBody = BackupRDSRequest
+
+// SendBackupV1MrdsRdsIdBackupsBackupIdSendPostJSONRequestBody defines body for SendBackupV1MrdsRdsIdBackupsBackupIdSendPost for application/json ContentType.
+type SendBackupV1MrdsRdsIdBackupsBackupIdSendPostJSONRequestBody = SendBackupRequest
+
+// PutConfigV1MrdsRdsIdConfigPutJSONRequestBody defines body for PutConfigV1MrdsRdsIdConfigPut for application/json ContentType.
+type PutConfigV1MrdsRdsIdConfigPutJSONRequestBody = ConfigRequest
+
+// CreateDatabaseV1MrdsRdsIdDatabasesPostJSONRequestBody defines body for CreateDatabaseV1MrdsRdsIdDatabasesPost for application/json ContentType.
+type CreateDatabaseV1MrdsRdsIdDatabasesPostJSONRequestBody = NewDatabase
+
+// PatchSettingsV1MrdsRdsIdSettingsPatchJSONRequestBody defines body for PatchSettingsV1MrdsRdsIdSettingsPatch for application/json ContentType.
+type PatchSettingsV1MrdsRdsIdSettingsPatchJSONRequestBody = SettingsRequest
+
+// CreateUserV1MrdsRdsIdUsersPostJSONRequestBody defines body for CreateUserV1MrdsRdsIdUsersPost for application/json ContentType.
+type CreateUserV1MrdsRdsIdUsersPostJSONRequestBody = NewUser
+
+// CreateBucketV1Ms3PostJSONRequestBody defines body for CreateBucketV1Ms3Post for application/json ContentType.
+type CreateBucketV1Ms3PostJSONRequestBody = CreateS3Request
+
+// UpdateAccessV1Ms3BucketIdAccessPatchJSONRequestBody defines body for UpdateAccessV1Ms3BucketIdAccessPatch for application/json ContentType.
+type UpdateAccessV1Ms3BucketIdAccessPatchJSONRequestBody = UpdateAccessRequest
+
 // CreateProjectV1ProjectsPostJSONRequestBody defines body for CreateProjectV1ProjectsPost for application/json ContentType.
 type CreateProjectV1ProjectsPostJSONRequestBody = CreateProjectRequest
 
 // UpdateProjectV1ProjectsProjectIdPatchJSONRequestBody defines body for UpdateProjectV1ProjectsProjectIdPatch for application/json ContentType.
 type UpdateProjectV1ProjectsProjectIdPatchJSONRequestBody = UpdateProjectRequest
+
+// CreateRegistryV1RegistriesPostJSONRequestBody defines body for CreateRegistryV1RegistriesPost for application/json ContentType.
+type CreateRegistryV1RegistriesPostJSONRequestBody = CreateRegistryRequest
 
 // CreateReservedIpV1ReservedIpsPostJSONRequestBody defines body for CreateReservedIpV1ReservedIpsPost for application/json ContentType.
 type CreateReservedIpV1ReservedIpsPostJSONRequestBody = CreateReservedIPRequest

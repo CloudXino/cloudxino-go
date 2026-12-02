@@ -24,6 +24,9 @@ PREFIXES = (
     "/v1/vpcs",
     "/v1/backups",
     "/v1/mpvc",
+    "/v1/mrds",
+    "/v1/ms3",
+    "/v1/registries",
     "/v1/users/me",
 )
 # action and console-only routes the SDK does not cover
@@ -31,6 +34,8 @@ SKIP = (
     "/terminal", "/cxpanel", "/fix-ssh-key", "/insights", "/alert-policies", "/health/", "/default/get",
     "/accelerator", "/domains", "/options/custom", "/set-default", "/firewalls/options", "/email-records", "/delegate",
     "/reserved-ips/options",
+    "/backup-sync", "/backup-copies", "/backup-destinations", "/imports", "/queries", "/query-stats",
+    "/objects", "/folders", "/history", "/overview",
 )
 
 

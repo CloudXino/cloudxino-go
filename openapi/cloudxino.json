@@ -110,6 +110,19 @@
         "title": "BackupPolicyRequest",
         "type": "object"
       },
+      "BackupRDSRequest": {
+        "properties": {
+          "name": {
+            "example": "before-upgrade",
+            "nullable": true,
+            "title": "Name",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "title": "BackupRDSRequest",
+        "type": "object"
+      },
       "ChangeVPCRequest": {
         "properties": {
           "reboot": {
@@ -126,6 +139,37 @@
           }
         },
         "title": "ChangeVPCRequest",
+        "type": "object"
+      },
+      "ConfigRequest": {
+        "properties": {
+          "reset_sql_mode": {
+            "default": false,
+            "title": "Reset Sql Mode",
+            "type": "boolean",
+            "x-omitempty": true
+          },
+          "sql_mode": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "title": "Sql Mode",
+            "type": "array",
+            "x-omitempty": true
+          },
+          "variables": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "nullable": true,
+            "title": "Variables",
+            "type": "object",
+            "x-omitempty": true
+          }
+        },
+        "title": "ConfigRequest",
         "type": "object"
       },
       "CreateFirewallRequest": {
@@ -467,6 +511,123 @@
         "title": "CreateProjectRequest",
         "type": "object"
       },
+      "CreateRDSRequest": {
+        "properties": {
+          "database_name": {
+            "default": "app",
+            "example": "shop",
+            "title": "Database Name",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "engine": {
+            "default": "mysql",
+            "example": "mysql",
+            "title": "Engine",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "name": {
+            "example": "shop-db",
+            "title": "Name",
+            "type": "string"
+          },
+          "password": {
+            "nullable": true,
+            "title": "Password",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "plan": {
+            "default": "single",
+            "title": "Plan",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "region": {
+            "example": "dhaka-1",
+            "nullable": true,
+            "title": "Region",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "size": {
+            "example": "db-s-1vcpu-2gb",
+            "title": "Size",
+            "type": "string"
+          },
+          "trusted_sources": {
+            "items": {
+              "$ref": "#/components/schemas/TrustedSource"
+            },
+            "title": "Trusted Sources",
+            "type": "array",
+            "x-omitempty": true
+          },
+          "username": {
+            "nullable": true,
+            "title": "Username",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "version": {
+            "default": "8.4",
+            "example": "8.4",
+            "title": "Version",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "vpc_id": {
+            "nullable": true,
+            "title": "Vpc Id",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name",
+          "size"
+        ],
+        "title": "CreateRDSRequest",
+        "type": "object"
+      },
+      "CreateRegistryRequest": {
+        "example": {
+          "name": "my-registry",
+          "region": "dhaka-1"
+        },
+        "properties": {
+          "name": {
+            "example": "my-registry",
+            "title": "Name",
+            "type": "string"
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "region": {
+            "example": "dhaka-1",
+            "nullable": true,
+            "title": "Region",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "CreateRegistryRequest",
+        "type": "object"
+      },
       "CreateReservedIPRequest": {
         "properties": {
           "project_id": {
@@ -489,6 +650,44 @@
           }
         },
         "title": "CreateReservedIPRequest",
+        "type": "object"
+      },
+      "CreateS3Request": {
+        "example": {
+          "name": "my-bucket",
+          "public_access": false,
+          "region": "dhaka-1"
+        },
+        "properties": {
+          "name": {
+            "example": "my-bucket",
+            "title": "Name",
+            "type": "string"
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "public_access": {
+            "default": false,
+            "title": "Public Access",
+            "type": "boolean",
+            "x-omitempty": true
+          },
+          "region": {
+            "example": "dhaka-1",
+            "nullable": true,
+            "title": "Region",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "CreateS3Request",
         "type": "object"
       },
       "CreateVPCRequest": {
@@ -997,6 +1196,44 @@
         "title": "LoginMethodRequest",
         "type": "object"
       },
+      "NewDatabase": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "NewDatabase",
+        "type": "object"
+      },
+      "NewUser": {
+        "properties": {
+          "access": {
+            "default": "readwrite",
+            "title": "Access",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "encryption": {
+            "default": "default",
+            "title": "Encryption",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "title": "NewUser",
+        "type": "object"
+      },
       "Project": {
         "properties": {
           "created_at": {
@@ -1243,6 +1480,46 @@
         "title": "RestoreBackupRequest",
         "type": "object"
       },
+      "RestoreRDSRequest": {
+        "properties": {
+          "name": {
+            "example": "shop-db-restored",
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "nullable": true,
+            "title": "Plan",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "size": {
+            "nullable": true,
+            "title": "Size",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "trusted_sources": {
+            "items": {
+              "$ref": "#/components/schemas/TrustedSource"
+            },
+            "title": "Trusted Sources",
+            "type": "array",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "RestoreRDSRequest",
+        "type": "object"
+      },
       "RuleIn": {
         "properties": {
           "destinations": {
@@ -1345,6 +1622,19 @@
           }
         },
         "title": "SSHKeyUpdate",
+        "type": "object"
+      },
+      "SendBackupRequest": {
+        "properties": {
+          "destination_id": {
+            "title": "Destination Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination_id"
+        ],
+        "title": "SendBackupRequest",
         "type": "object"
       },
       "Server": {
@@ -1555,6 +1845,43 @@
         "title": "ServerProgress",
         "type": "object"
       },
+      "SettingsRequest": {
+        "properties": {
+          "maintenance_day": {
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "nullable": true,
+            "title": "Maintenance Day",
+            "type": "integer",
+            "x-omitempty": true
+          },
+          "maintenance_hour": {
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "nullable": true,
+            "title": "Maintenance Hour",
+            "type": "integer",
+            "x-omitempty": true
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "title": "Tags",
+            "type": "array",
+            "x-omitempty": true
+          }
+        },
+        "title": "SettingsRequest",
+        "type": "object"
+      },
       "SnapshotMC2Request": {
         "example": {
           "name": "my-snapshot"
@@ -1609,6 +1936,41 @@
           "next_months"
         ],
         "title": "TermRenewalRequest",
+        "type": "object"
+      },
+      "TrustedSource": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "example": "vps",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "TrustedSource",
+        "type": "object"
+      },
+      "UpdateAccessRequest": {
+        "example": {
+          "public_access": true
+        },
+        "properties": {
+          "public_access": {
+            "title": "Public Access",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "public_access"
+        ],
+        "title": "UpdateAccessRequest",
         "type": "object"
       },
       "UpdateFirewallRequest": {
@@ -1758,6 +2120,40 @@
           }
         },
         "title": "UpdateProjectRequest",
+        "type": "object"
+      },
+      "UpdateRDSRequest": {
+        "properties": {
+          "plan": {
+            "nullable": true,
+            "title": "Plan",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "read_nodes": {
+            "nullable": true,
+            "title": "Read Nodes",
+            "type": "integer",
+            "x-omitempty": true
+          },
+          "size": {
+            "example": "db-s-2vcpu-4gb",
+            "nullable": true,
+            "title": "Size",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "trusted_sources": {
+            "items": {
+              "$ref": "#/components/schemas/TrustedSource"
+            },
+            "nullable": true,
+            "title": "Trusted Sources",
+            "type": "array",
+            "x-omitempty": true
+          }
+        },
+        "title": "UpdateRDSRequest",
         "type": "object"
       },
       "UpdateVPCRequest": {
@@ -4166,6 +4562,1334 @@
         ]
       }
     },
+    "/v1/mrds": {
+      "get": {
+        "operationId": "list_rds_v1_mrds_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Rds",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "post": {
+        "operationId": "create_rds_v1_mrds_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRDSRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Rds",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/backups/{backup_id}/restore": {
+      "post": {
+        "operationId": "restore_backup_v1_mrds_backups__backup_id__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreRDSRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Restore Backup",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/options/regions": {
+      "get": {
+        "operationId": "get_available_regions_v1_mrds_options_regions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Available Regions",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/options/sizes": {
+      "get": {
+        "operationId": "get_database_sizes_v1_mrds_options_sizes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Database Sizes",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/options/versions": {
+      "get": {
+        "operationId": "get_database_versions_v1_mrds_options_versions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "engine",
+            "required": true,
+            "schema": {
+              "title": "Engine",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Database Versions",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}": {
+      "delete": {
+        "operationId": "delete_rds_v1_mrds__rds_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Rds",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "get": {
+        "operationId": "get_rds_v1_mrds__rds_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Rds",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "patch": {
+        "operationId": "update_rds_v1_mrds__rds_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRDSRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Rds",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/backups": {
+      "get": {
+        "operationId": "list_backups_v1_mrds__rds_id__backups_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Backups",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "post": {
+        "operationId": "backup_rds_v1_mrds__rds_id__backups_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackupRDSRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Backup Rds",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/backups/{backup_id}": {
+      "delete": {
+        "operationId": "delete_backup_v1_mrds__rds_id__backups__backup_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Backup",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/backups/{backup_id}/send": {
+      "post": {
+        "operationId": "send_backup_v1_mrds__rds_id__backups__backup_id__send_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendBackupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send Backup",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/ca-certificate": {
+      "get": {
+        "operationId": "ca_certificate_v1_mrds__rds_id__ca_certificate_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Ca Certificate",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/cancel-update": {
+      "post": {
+        "operationId": "cancel_update_v1_mrds__rds_id__cancel_update_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel Update",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/config": {
+      "get": {
+        "operationId": "get_config_v1_mrds__rds_id__config_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Config",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "put": {
+        "operationId": "put_config_v1_mrds__rds_id__config_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Config",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/credentials": {
+      "get": {
+        "operationId": "get_credentials_v1_mrds__rds_id__credentials_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Credentials",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/databases": {
+      "get": {
+        "operationId": "list_databases_v1_mrds__rds_id__databases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Databases",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "post": {
+        "operationId": "create_database_v1_mrds__rds_id__databases_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewDatabase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Database",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/databases/{name}": {
+      "delete": {
+        "operationId": "drop_database_v1_mrds__rds_id__databases__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Drop Database",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/logs": {
+      "get": {
+        "operationId": "error_log_v1_mrds__rds_id__logs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Error Log",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/reset-password": {
+      "post": {
+        "operationId": "reset_password_v1_mrds__rds_id__reset_password_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reset Password",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/settings": {
+      "patch": {
+        "operationId": "patch_settings_v1_mrds__rds_id__settings_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Patch Settings",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/users": {
+      "get": {
+        "operationId": "list_users_v1_mrds__rds_id__users_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Users",
+        "tags": [
+          "mrds"
+        ]
+      },
+      "post": {
+        "operationId": "create_user_v1_mrds__rds_id__users_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create User",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/users/{username}": {
+      "delete": {
+        "operationId": "delete_user_v1_mrds__rds_id__users__username__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "title": "Username",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "host",
+            "required": false,
+            "schema": {
+              "default": "%",
+              "title": "Host",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete User",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/users/{username}/password": {
+      "get": {
+        "operationId": "user_password_v1_mrds__rds_id__users__username__password_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "title": "Username",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "User Password",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/mrds/{rds_id}/users/{username}/reset-password": {
+      "post": {
+        "operationId": "reset_user_password_v1_mrds__rds_id__users__username__reset_password_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rds_id",
+            "required": true,
+            "schema": {
+              "title": "Rds Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "title": "Username",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "host",
+            "required": false,
+            "schema": {
+              "default": "%",
+              "title": "Host",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reset User Password",
+        "tags": [
+          "mrds"
+        ]
+      }
+    },
+    "/v1/ms3": {
+      "get": {
+        "operationId": "list_buckets_v1_ms3_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Buckets",
+        "tags": [
+          "ms3"
+        ]
+      },
+      "post": {
+        "operationId": "create_bucket_v1_ms3_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateS3Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Bucket",
+        "tags": [
+          "ms3"
+        ]
+      }
+    },
+    "/v1/ms3/account/credentials": {
+      "get": {
+        "operationId": "get_credentials_v1_ms3_account_credentials_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Credentials",
+        "tags": [
+          "ms3"
+        ]
+      }
+    },
+    "/v1/ms3/account/credentials/rotate": {
+      "post": {
+        "operationId": "rotate_credentials_v1_ms3_account_credentials_rotate_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rotate Credentials",
+        "tags": [
+          "ms3"
+        ]
+      }
+    },
+    "/v1/ms3/{bucket_id}": {
+      "delete": {
+        "operationId": "delete_bucket_v1_ms3__bucket_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bucket_id",
+            "required": true,
+            "schema": {
+              "title": "Bucket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Bucket",
+        "tags": [
+          "ms3"
+        ]
+      },
+      "get": {
+        "operationId": "get_bucket_v1_ms3__bucket_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bucket_id",
+            "required": true,
+            "schema": {
+              "title": "Bucket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Bucket",
+        "tags": [
+          "ms3"
+        ]
+      }
+    },
+    "/v1/ms3/{bucket_id}/access": {
+      "patch": {
+        "operationId": "update_access_v1_ms3__bucket_id__access_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bucket_id",
+            "required": true,
+            "schema": {
+              "title": "Bucket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Access",
+        "tags": [
+          "ms3"
+        ]
+      }
+    },
     "/v1/projects": {
       "get": {
         "operationId": "list_projects_v1_projects_get",
@@ -4337,6 +6061,306 @@
         "summary": "Update Project",
         "tags": [
           "projects"
+        ]
+      }
+    },
+    "/v1/registries": {
+      "get": {
+        "operationId": "list_registries_v1_registries_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Registries",
+        "tags": [
+          "registries"
+        ]
+      },
+      "post": {
+        "operationId": "create_registry_v1_registries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRegistryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Registry",
+        "tags": [
+          "registries"
+        ]
+      }
+    },
+    "/v1/registries/{registry_id}": {
+      "delete": {
+        "operationId": "delete_registry_v1_registries__registry_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Registry",
+        "tags": [
+          "registries"
+        ]
+      },
+      "get": {
+        "operationId": "get_registry_v1_registries__registry_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Registry",
+        "tags": [
+          "registries"
+        ]
+      }
+    },
+    "/v1/registries/{registry_id}/artifacts": {
+      "delete": {
+        "operationId": "delete_artifact_v1_registries__registry_id__artifacts_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "repository",
+            "required": true,
+            "schema": {
+              "title": "Repository",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "digest",
+            "required": true,
+            "schema": {
+              "title": "Digest",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Artifact",
+        "tags": [
+          "registries"
+        ]
+      },
+      "get": {
+        "operationId": "list_artifacts_v1_registries__registry_id__artifacts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "repository",
+            "required": true,
+            "schema": {
+              "title": "Repository",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Artifacts",
+        "tags": [
+          "registries"
+        ]
+      }
+    },
+    "/v1/registries/{registry_id}/repositories": {
+      "delete": {
+        "operationId": "delete_repository_v1_registries__registry_id__repositories_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "repository",
+            "required": true,
+            "schema": {
+              "title": "Repository",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Repository",
+        "tags": [
+          "registries"
+        ]
+      },
+      "get": {
+        "operationId": "list_repositories_v1_registries__registry_id__repositories_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "registry_id",
+            "required": true,
+            "schema": {
+              "title": "Registry Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Repositories",
+        "tags": [
+          "registries"
         ]
       }
     },

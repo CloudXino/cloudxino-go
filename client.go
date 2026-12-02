@@ -55,6 +55,8 @@ type Client struct {
 	VPCs           *VPCsService
 	Backups        *BackupsService
 	Volumes        *VolumesService
+	Databases      *DatabasesService
+	Buckets        *BucketsService
 	Account        *AccountService
 }
 
@@ -125,6 +127,8 @@ func NewClient(token string, opts ...Option) (*Client, error) {
 	c.VPCs = &VPCsService{c}
 	c.Backups = &BackupsService{c}
 	c.Volumes = &VolumesService{c}
+	c.Databases = &DatabasesService{c}
+	c.Buckets = &BucketsService{c}
 	c.Account = &AccountService{c}
 	return c, nil
 }
