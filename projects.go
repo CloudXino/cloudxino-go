@@ -27,3 +27,8 @@ func (s *ProjectsService) Update(ctx context.Context, id string, req UpdateProje
 func (s *ProjectsService) Delete(ctx context.Context, id string) error {
 	return del(ctx, s.c, "/v1/projects"+p(id))
 }
+
+// SetDefault makes a project the team's default: resources made without a project go there.
+func (s *ProjectsService) SetDefault(ctx context.Context, id string) (*Project, error) {
+	return send[Project](ctx, s.c, http.MethodPost, "/v1/projects"+p(id, "set-default"), nil, nil)
+}

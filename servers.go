@@ -9,16 +9,17 @@ import (
 
 // Server states (Server.Status).
 const (
-	ServerCreating  = "creating"
-	ServerRunning   = "running"
-	ServerStopped   = "stopped"
-	ServerStarting  = "starting"
-	ServerStopping  = "stopping"
-	ServerRebooting = "rebooting"
-	ServerResizing  = "resizing"
-	ServerRestoring = "restoring"
-	ServerDeleting  = "deleting"
-	ServerError     = "error"
+	ServerCreating   = "creating"
+	ServerRunning    = "running"
+	ServerStopped    = "stopped"
+	ServerStarting   = "starting"
+	ServerStopping   = "stopping"
+	ServerRebooting  = "rebooting"
+	ServerResizing   = "resizing"
+	ServerRestoring  = "restoring"
+	ServerRebuilding = "rebuilding"
+	ServerDeleting   = "deleting"
+	ServerError      = "error"
 )
 
 // ServersService manages CC2 servers (/v1/mc2).
@@ -105,6 +106,98 @@ func (s *ServersService) Reboot(ctx context.Context, id string) (*ActionResult, 
 // Resize moves the server to another size (disk can only grow); wait with WaitResized.
 func (s *ServersService) Resize(ctx context.Context, id, size string) (*ActionResult, error) {
 	return s.action(ctx, id, "resize", ResizeMC2Request{Size: size})
+}
+
+// Rebuild wipes the disk and installs Image fresh. The server keeps its IP, size, backups,
+// firewalls and attached volumes. It goes to "rebuilding"; wait with WaitReady.
+func (s *ServersService) Rebuild(ctx context.Context, id string, req RebuildMC2Request) (*ActionResult, error) {
+	return s.action(ctx, id, "rebuild", req)
+}
+
+// Snapshot starts a manual backup of the server; wait with Backups.WaitCompleted.
+func (s *ServersService) Snapshot(ctx context.Context, id, name string) (*Backup, error) {
+	return send[Backup](ctx, s.c, http.MethodPost, "/v1/mc2"+p(id, "snapshot"), SnapshotMC2Request{Name: &name}, nil)
+}
+
+// BackupPolicy is a server's daily backup setting.
+type BackupPolicy struct {
+	Daily       bool `json:"daily"`
+	KeepDays    int  `json:"keep_days"`
+	HourUTC     int  `json:"hour_utc"`
+	MaxKeepDays int  `json:"max_keep_days"`
+}
+
+// SetBackupPolicy turns daily backups on or off; keepDays 0 keeps the server's current value.
+func (s *ServersService) SetBackupPolicy(ctx context.Context, id string, daily bool, keepDays int) (*BackupPolicy, error) {
+	req := BackupPolicyRequest{Daily: daily}
+	if keepDays > 0 {
+		req.KeepDays = &keepDays
+	}
+	return send[BackupPolicy](ctx, s.c, http.MethodPut, "/v1/mc2"+p(id, "backup-policy"), req, nil)
+}
+
+// SetLoginMethod switches root login between "key" and "password" (password required then).
+func (s *ServersService) SetLoginMethod(ctx context.Context, id string, req LoginMethodRequest) error {
+	_, err := send[map[string]any](ctx, s.c, http.MethodPut, "/v1/mc2"+p(id, "login-method"), req, nil)
+	return err
+}
+
+// Volumes lists the volumes attached to the server.
+func (s *ServersService) Volumes(ctx context.Context, id string) ([]Volume, error) {
+	return getList[Volume](ctx, s.c, "/v1/mc2"+p(id, "volumes"), nil)
+}
+
+// AttachVolume attaches an existing volume (VolumeId), or makes a new one (Name, SizeGb) and
+// attaches it. Wait with Volumes.WaitReady.
+func (s *ServersService) AttachVolume(ctx context.Context, id string, req AttachVolumeRequest) (*Volume, error) {
+	return send[Volume](ctx, s.c, http.MethodPost, "/v1/mc2"+p(id, "volumes"), req, nil)
+}
+
+// DetachVolume takes a volume off the server; the volume and its data stay.
+func (s *ServersService) DetachVolume(ctx context.Context, id, volumeID string) (*Volume, error) {
+	var out Volume
+	err := s.c.do(ctx, request{method: http.MethodDelete, path: "/v1/mc2" + p(id, "volumes", volumeID)}, &out)
+	return &out, err
+}
+
+// VPCChange is the state of a server's move into, between or out of VPCs (Server.VpcChange).
+type VPCChange struct {
+	To           *string `json:"to"`
+	Error        *string `json:"error"`
+	RebootNeeded bool    `json:"reboot_needed"`
+	Pending      bool    `json:"pending"`
+}
+
+// SetVPC puts the server into a VPC (or moves it), and an empty vpcID takes it out. The server
+// takes the new private address on its next boot, or now with reboot. Wait with WaitVPC.
+func (s *ServersService) SetVPC(ctx context.Context, id, vpcID string, reboot bool) (*VPCChange, error) {
+	body := map[string]any{"vpc_id": nil, "reboot": reboot}
+	if vpcID != "" {
+		body["vpc_id"] = vpcID
+	}
+	return send[VPCChange](ctx, s.c, http.MethodPost, "/v1/mc2"+p(id, "vpc"), body, nil)
+}
+
+// WaitVPC waits until a SetVPC change is no longer pending; a failed change is an *ErrStuck.
+func (s *ServersService) WaitVPC(ctx context.Context, id string, opts *WaitOptions) (*Server, error) {
+	var last *Server
+	err := waitFor(ctx, opts, func(ctx context.Context) (bool, error) {
+		srv, err := s.Get(ctx, id)
+		if err != nil {
+			return false, err
+		}
+		last = srv
+		if srv.VpcChange == nil {
+			return true, nil
+		}
+		ch := *srv.VpcChange
+		if e, _ := ch["error"].(string); e != "" {
+			return false, &ErrStuck{Kind: "server", ID: id, Status: "vpc change failed", Detail: e}
+		}
+		pending, _ := ch["pending"].(bool)
+		return !pending, nil
+	})
+	return last, err
 }
 
 // PrivateKey downloads the platform-made SSH private key of a server created with login_method "key".
