@@ -21,6 +21,7 @@ PREFIXES = (
     "/v1/projects",
     "/v1/ssh-keys",
     "/v1/reserved-ips",
+    "/v1/vpcs",
     "/v1/users/me",
 )
 # action and console-only routes the SDK does not cover

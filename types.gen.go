@@ -29,6 +29,18 @@ const (
 	LoginMethodRequestLoginMethodPassword LoginMethodRequestLoginMethod = "password"
 )
 
+// Defines values for RebuildMC2RequestLoginMethod.
+const (
+	RebuildMC2RequestLoginMethodKey      RebuildMC2RequestLoginMethod = "key"
+	RebuildMC2RequestLoginMethodPassword RebuildMC2RequestLoginMethod = "password"
+)
+
+// Defines values for ListTermOptionsV1Mc2OptionsTermsGetParamsIpType.
+const (
+	ListTermOptionsV1Mc2OptionsTermsGetParamsIpTypeNat    ListTermOptionsV1Mc2OptionsTermsGetParamsIpType = "nat"
+	ListTermOptionsV1Mc2OptionsTermsGetParamsIpTypePublic ListTermOptionsV1Mc2OptionsTermsGetParamsIpType = "public"
+)
+
 // AssignRequest defines model for AssignRequest.
 type AssignRequest struct {
 	ResourceId   string  `json:"resource_id"`
@@ -55,6 +67,12 @@ type BackupPolicyRequest struct {
 	KeepDays *int `json:"keep_days,omitempty"`
 }
 
+// ChangeVPCRequest defines model for ChangeVPCRequest.
+type ChangeVPCRequest struct {
+	Reboot *bool   `json:"reboot,omitempty"`
+	VpcId  *string `json:"vpc_id,omitempty"`
+}
+
 // CreateFirewallRequest defines model for CreateFirewallRequest.
 type CreateFirewallRequest struct {
 	InboundRules  *[]RuleIn `json:"inbound_rules,omitempty"`
@@ -78,12 +96,15 @@ type CreateLoadBalancerRequest struct {
 
 // CreateMC2Request defines model for CreateMC2Request.
 type CreateMC2Request struct {
+	BillingMonths  *int                         `json:"billing_months,omitempty"`
 	CxpanelDomain  *string                      `json:"cxpanel_domain,omitempty"`
 	CxpanelPlan    *string                      `json:"cxpanel_plan,omitempty"`
 	Image          string                       `json:"image"`
 	InstallCxpanel *bool                        `json:"install_cxpanel,omitempty"`
+	InstallN8n     *bool                        `json:"install_n8n,omitempty"`
 	IpType         *CreateMC2RequestIpType      `json:"ip_type,omitempty"`
 	LoginMethod    *CreateMC2RequestLoginMethod `json:"login_method,omitempty"`
+	N8nDomain      *string                      `json:"n8n_domain,omitempty"`
 	Name           string                       `json:"name"`
 	Password       *string                      `json:"password,omitempty"`
 	ProjectId      *string                      `json:"project_id,omitempty"`
@@ -112,6 +133,15 @@ type CreateReservedIPRequest struct {
 	ProjectId *string `json:"project_id,omitempty"`
 	Region    *string `json:"region,omitempty"`
 	ServerId  *string `json:"server_id,omitempty"`
+}
+
+// CreateVPCRequest defines model for CreateVPCRequest.
+type CreateVPCRequest struct {
+	Description *string `json:"description,omitempty"`
+	IpRange     *string `json:"ip_range,omitempty"`
+	Name        string  `json:"name"`
+	ProjectId   *string `json:"project_id,omitempty"`
+	Region      *string `json:"region,omitempty"`
 }
 
 // DnsRecord defines model for DnsRecord.
@@ -229,6 +259,18 @@ type Project struct {
 	UpdatedAt   *string `json:"updated_at,omitempty"`
 }
 
+// RebuildMC2Request defines model for RebuildMC2Request.
+type RebuildMC2Request struct {
+	Image       string                        `json:"image"`
+	LoginMethod *RebuildMC2RequestLoginMethod `json:"login_method,omitempty"`
+	Name        *string                       `json:"name,omitempty"`
+	Password    *string                       `json:"password,omitempty"`
+	SshKeyIds   *[]string                     `json:"ssh_key_ids,omitempty"`
+}
+
+// RebuildMC2RequestLoginMethod defines model for RebuildMC2Request.LoginMethod.
+type RebuildMC2RequestLoginMethod string
+
 // RecordIn defines model for RecordIn.
 type RecordIn struct {
 	Content  string  `json:"content"`
@@ -303,9 +345,11 @@ type Server struct {
 	LoginMethod  *string                 `json:"login_method,omitempty"`
 	Memory       *int                    `json:"memory,omitempty"`
 	Name         *string                 `json:"name,omitempty"`
+	Network      *map[string]interface{} `json:"network,omitempty"`
 	PrivateIp    *string                 `json:"private_ip,omitempty"`
 	Progress     *ServerProgress         `json:"progress,omitempty"`
 	ProjectId    *string                 `json:"project_id,omitempty"`
+	Rebuild      *map[string]interface{} `json:"rebuild,omitempty"`
 	Region       *string                 `json:"region,omitempty"`
 	Resize       *map[string]interface{} `json:"resize,omitempty"`
 	Restore      *map[string]interface{} `json:"restore,omitempty"`
@@ -314,7 +358,9 @@ type Server struct {
 	Status       *string                 `json:"status,omitempty"`
 	Tags         *[]string               `json:"tags,omitempty"`
 	UpdatedAt    *string                 `json:"updated_at,omitempty"`
+	VpcChange    *map[string]interface{} `json:"vpc_change,omitempty"`
 	VpcId        *string                 `json:"vpc_id,omitempty"`
+	VpcIp        *string                 `json:"vpc_ip,omitempty"`
 }
 
 // ServerProgress defines model for ServerProgress.
@@ -331,6 +377,16 @@ type SnapshotMC2Request struct {
 // TargetRequest defines model for TargetRequest.
 type TargetRequest struct {
 	ServerId string `json:"server_id"`
+}
+
+// TermBuyRequest defines model for TermBuyRequest.
+type TermBuyRequest struct {
+	Months int `json:"months"`
+}
+
+// TermRenewalRequest defines model for TermRenewalRequest.
+type TermRenewalRequest struct {
+	NextMonths int `json:"next_months"`
 }
 
 // UpdateFirewallRequest defines model for UpdateFirewallRequest.
@@ -363,6 +419,13 @@ type UpdateProjectRequest struct {
 	Name        *string `json:"name,omitempty"`
 }
 
+// UpdateVPCRequest defines model for UpdateVPCRequest.
+type UpdateVPCRequest struct {
+	Description   *string `json:"description,omitempty"`
+	FirewallAllow *bool   `json:"firewall_allow,omitempty"`
+	Name          *string `json:"name,omitempty"`
+}
+
 // ZoneIn defines model for ZoneIn.
 type ZoneIn struct {
 	Name string `json:"name"`
@@ -378,6 +441,16 @@ type GetAvailableImagesV1Mc2OptionsImagesGetParams struct {
 	RegionId *string `form:"region_id,omitempty" json:"region_id,omitempty"`
 }
 
+// ListTermOptionsV1Mc2OptionsTermsGetParams defines parameters for ListTermOptionsV1Mc2OptionsTermsGet.
+type ListTermOptionsV1Mc2OptionsTermsGetParams struct {
+	Size   string                                           `form:"size" json:"size"`
+	IpType *ListTermOptionsV1Mc2OptionsTermsGetParamsIpType `form:"ip_type,omitempty" json:"ip_type,omitempty"`
+	Image  *string                                          `form:"image,omitempty" json:"image,omitempty"`
+}
+
+// ListTermOptionsV1Mc2OptionsTermsGetParamsIpType defines parameters for ListTermOptionsV1Mc2OptionsTermsGet.
+type ListTermOptionsV1Mc2OptionsTermsGetParamsIpType string
+
 // ListReservedIpsV1ReservedIpsGetParams defines parameters for ListReservedIpsV1ReservedIpsGet.
 type ListReservedIpsV1ReservedIpsGetParams struct {
 	IpAddress *string `form:"ip_address,omitempty" json:"ip_address,omitempty"`
@@ -387,6 +460,11 @@ type ListReservedIpsV1ReservedIpsGetParams struct {
 type ListSshKeysV1SshKeysGetParams struct {
 	Name        *string `form:"name,omitempty" json:"name,omitempty"`
 	Fingerprint *string `form:"fingerprint,omitempty" json:"fingerprint,omitempty"`
+}
+
+// ListVpcsV1VpcsGetParams defines parameters for ListVpcsV1VpcsGet.
+type ListVpcsV1VpcsGetParams struct {
+	Region *string `form:"region,omitempty" json:"region,omitempty"`
 }
 
 // CreateZoneV1DnsZonesPostJSONRequestBody defines body for CreateZoneV1DnsZonesPost for application/json ContentType.
@@ -434,14 +512,26 @@ type SetBackupPolicyV1Mc2InstanceIdBackupPolicyPutJSONRequestBody = BackupPolicy
 // SetMc2LoginMethodV1Mc2InstanceIdLoginMethodPutJSONRequestBody defines body for SetMc2LoginMethodV1Mc2InstanceIdLoginMethodPut for application/json ContentType.
 type SetMc2LoginMethodV1Mc2InstanceIdLoginMethodPutJSONRequestBody = LoginMethodRequest
 
+// RebuildMc2InstanceV1Mc2InstanceIdRebuildPostJSONRequestBody defines body for RebuildMc2InstanceV1Mc2InstanceIdRebuildPost for application/json ContentType.
+type RebuildMc2InstanceV1Mc2InstanceIdRebuildPostJSONRequestBody = RebuildMC2Request
+
 // ResizeMc2InstanceV1Mc2InstanceIdResizePostJSONRequestBody defines body for ResizeMc2InstanceV1Mc2InstanceIdResizePost for application/json ContentType.
 type ResizeMc2InstanceV1Mc2InstanceIdResizePostJSONRequestBody = ResizeMC2Request
 
 // SnapshotMc2InstanceV1Mc2InstanceIdSnapshotPostJSONRequestBody defines body for SnapshotMc2InstanceV1Mc2InstanceIdSnapshotPost for application/json ContentType.
 type SnapshotMc2InstanceV1Mc2InstanceIdSnapshotPostJSONRequestBody = SnapshotMC2Request
 
+// BuyInstanceTermV1Mc2InstanceIdTermPostJSONRequestBody defines body for BuyInstanceTermV1Mc2InstanceIdTermPost for application/json ContentType.
+type BuyInstanceTermV1Mc2InstanceIdTermPostJSONRequestBody = TermBuyRequest
+
+// SetInstanceTermRenewalV1Mc2InstanceIdTermPutJSONRequestBody defines body for SetInstanceTermRenewalV1Mc2InstanceIdTermPut for application/json ContentType.
+type SetInstanceTermRenewalV1Mc2InstanceIdTermPutJSONRequestBody = TermRenewalRequest
+
 // AttachMc2VolumeV1Mc2InstanceIdVolumesPostJSONRequestBody defines body for AttachMc2VolumeV1Mc2InstanceIdVolumesPost for application/json ContentType.
 type AttachMc2VolumeV1Mc2InstanceIdVolumesPostJSONRequestBody = AttachVolumeRequest
+
+// ChangeInstanceVpcV1Mc2InstanceIdVpcPostJSONRequestBody defines body for ChangeInstanceVpcV1Mc2InstanceIdVpcPost for application/json ContentType.
+type ChangeInstanceVpcV1Mc2InstanceIdVpcPostJSONRequestBody = ChangeVPCRequest
 
 // CreateProjectV1ProjectsPostJSONRequestBody defines body for CreateProjectV1ProjectsPost for application/json ContentType.
 type CreateProjectV1ProjectsPostJSONRequestBody = CreateProjectRequest
@@ -460,3 +550,9 @@ type CreateSshKeyV1SshKeysPostJSONRequestBody = SSHKeyCreate
 
 // UpdateSshKeyV1SshKeysKeyIdPatchJSONRequestBody defines body for UpdateSshKeyV1SshKeysKeyIdPatch for application/json ContentType.
 type UpdateSshKeyV1SshKeysKeyIdPatchJSONRequestBody = SSHKeyUpdate
+
+// CreateVpcV1VpcsPostJSONRequestBody defines body for CreateVpcV1VpcsPost for application/json ContentType.
+type CreateVpcV1VpcsPostJSONRequestBody = CreateVPCRequest
+
+// UpdateVpcV1VpcsVpcIdPatchJSONRequestBody defines body for UpdateVpcV1VpcsVpcIdPatch for application/json ContentType.
+type UpdateVpcV1VpcsVpcIdPatchJSONRequestBody = UpdateVPCRequest

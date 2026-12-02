@@ -92,6 +92,24 @@
         "title": "BackupPolicyRequest",
         "type": "object"
       },
+      "ChangeVPCRequest": {
+        "properties": {
+          "reboot": {
+            "default": false,
+            "title": "Reboot",
+            "type": "boolean",
+            "x-omitempty": true
+          },
+          "vpc_id": {
+            "nullable": true,
+            "title": "Vpc Id",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "title": "ChangeVPCRequest",
+        "type": "object"
+      },
       "CreateFirewallRequest": {
         "properties": {
           "inbound_rules": {
@@ -219,6 +237,12 @@
           ]
         },
         "properties": {
+          "billing_months": {
+            "default": 0,
+            "title": "Billing Months",
+            "type": "integer",
+            "x-omitempty": true
+          },
           "cxpanel_domain": {
             "example": "panel.example.com",
             "nullable": true,
@@ -244,6 +268,12 @@
             "type": "boolean",
             "x-omitempty": true
           },
+          "install_n8n": {
+            "default": false,
+            "title": "Install N8N",
+            "type": "boolean",
+            "x-omitempty": true
+          },
           "ip_type": {
             "default": "public",
             "enum": [
@@ -261,6 +291,13 @@
               "key"
             ],
             "title": "Login Method",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "n8n_domain": {
+            "example": "n8n.example.com",
+            "nullable": true,
+            "title": "N8N Domain",
             "type": "string",
             "x-omitempty": true
           },
@@ -382,6 +419,43 @@
           }
         },
         "title": "CreateReservedIPRequest",
+        "type": "object"
+      },
+      "CreateVPCRequest": {
+        "properties": {
+          "description": {
+            "nullable": true,
+            "title": "Description",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "ip_range": {
+            "nullable": true,
+            "title": "Ip Range",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "region": {
+            "nullable": true,
+            "title": "Region",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "CreateVPCRequest",
         "type": "object"
       },
       "DnsRecord": {
@@ -902,6 +976,52 @@
         "title": "Project",
         "type": "object"
       },
+      "RebuildMC2Request": {
+        "properties": {
+          "image": {
+            "example": "ubuntu-24.04",
+            "title": "Image",
+            "type": "string"
+          },
+          "login_method": {
+            "default": "key",
+            "enum": [
+              "password",
+              "key"
+            ],
+            "title": "Login Method",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "name": {
+            "example": "web-01",
+            "nullable": true,
+            "title": "Name",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "password": {
+            "nullable": true,
+            "title": "Password",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "ssh_key_ids": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "title": "Ssh Key Ids",
+            "type": "array",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "title": "RebuildMC2Request",
+        "type": "object"
+      },
       "RecordIn": {
         "properties": {
           "content": {
@@ -1223,6 +1343,12 @@
             "type": "string",
             "x-omitempty": true
           },
+          "network": {
+            "nullable": true,
+            "title": "Network",
+            "type": "object",
+            "x-omitempty": true
+          },
           "private_ip": {
             "nullable": true,
             "title": "Private Ip",
@@ -1242,6 +1368,12 @@
             "nullable": true,
             "title": "Project Id",
             "type": "string",
+            "x-omitempty": true
+          },
+          "rebuild": {
+            "nullable": true,
+            "title": "Rebuild",
+            "type": "object",
             "x-omitempty": true
           },
           "region": {
@@ -1298,9 +1430,21 @@
             "type": "string",
             "x-omitempty": true
           },
+          "vpc_change": {
+            "nullable": true,
+            "title": "Vpc Change",
+            "type": "object",
+            "x-omitempty": true
+          },
           "vpc_id": {
             "nullable": true,
             "title": "Vpc Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "vpc_ip": {
+            "nullable": true,
+            "title": "Vpc Ip",
             "type": "string",
             "x-omitempty": true
           }
@@ -1357,6 +1501,32 @@
           "server_id"
         ],
         "title": "TargetRequest",
+        "type": "object"
+      },
+      "TermBuyRequest": {
+        "properties": {
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "months"
+        ],
+        "title": "TermBuyRequest",
+        "type": "object"
+      },
+      "TermRenewalRequest": {
+        "properties": {
+          "next_months": {
+            "title": "Next Months",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "next_months"
+        ],
+        "title": "TermRenewalRequest",
         "type": "object"
       },
       "UpdateFirewallRequest": {
@@ -1506,6 +1676,30 @@
           }
         },
         "title": "UpdateProjectRequest",
+        "type": "object"
+      },
+      "UpdateVPCRequest": {
+        "properties": {
+          "description": {
+            "nullable": true,
+            "title": "Description",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "firewall_allow": {
+            "nullable": true,
+            "title": "Firewall Allow",
+            "type": "boolean",
+            "x-omitempty": true
+          },
+          "name": {
+            "nullable": true,
+            "title": "Name",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "title": "UpdateVPCRequest",
         "type": "object"
       },
       "ZoneIn": {
@@ -2568,6 +2762,29 @@
         ]
       }
     },
+    "/v1/mc2/options/billing": {
+      "get": {
+        "operationId": "get_billing_rules_v1_mc2_options_billing_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Billing Rules",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
     "/v1/mc2/options/images": {
       "get": {
         "operationId": "get_available_images_v1_mc2_options_images_get",
@@ -2644,6 +2861,64 @@
           }
         ],
         "summary": "Get Available Sizes",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
+    "/v1/mc2/options/terms": {
+      "get": {
+        "operationId": "list_term_options_v1_mc2_options_terms_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "size",
+            "required": true,
+            "schema": {
+              "title": "Size",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ip_type",
+            "required": false,
+            "schema": {
+              "default": "public",
+              "enum": [
+                "public",
+                "nat"
+              ],
+              "title": "Ip Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "image",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Image",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Term Options",
         "tags": [
           "mc2"
         ]
@@ -2849,6 +3124,40 @@
         ]
       }
     },
+    "/v1/mc2/{instance_id}/n8n/retry": {
+      "post": {
+        "operationId": "retry_cxpanel_install_v1_mc2__instance_id__n8n_retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Retry Cxpanel Install",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
     "/v1/mc2/{instance_id}/power-off": {
       "post": {
         "operationId": "power_off_mc2_instance_v1_mc2__instance_id__power_off_post",
@@ -2946,6 +3255,50 @@
           }
         ],
         "summary": "Reboot Mc2 Instance",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
+    "/v1/mc2/{instance_id}/rebuild": {
+      "post": {
+        "operationId": "rebuild_mc2_instance_v1_mc2__instance_id__rebuild_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebuildMC2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rebuild Mc2 Instance",
         "tags": [
           "mc2"
         ]
@@ -3073,6 +3426,124 @@
         ]
       }
     },
+    "/v1/mc2/{instance_id}/term": {
+      "get": {
+        "operationId": "get_instance_term_v1_mc2__instance_id__term_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Instance Term",
+        "tags": [
+          "mc2"
+        ]
+      },
+      "post": {
+        "operationId": "buy_instance_term_v1_mc2__instance_id__term_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TermBuyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Buy Instance Term",
+        "tags": [
+          "mc2"
+        ]
+      },
+      "put": {
+        "operationId": "set_instance_term_renewal_v1_mc2__instance_id__term_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TermRenewalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Instance Term Renewal",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
     "/v1/mc2/{instance_id}/volumes": {
       "get": {
         "operationId": "list_mc2_volumes_v1_mc2__instance_id__volumes_get",
@@ -3187,6 +3658,50 @@
           }
         ],
         "summary": "Detach Mc2 Volume",
+        "tags": [
+          "mc2"
+        ]
+      }
+    },
+    "/v1/mc2/{instance_id}/vpc": {
+      "post": {
+        "operationId": "change_instance_vpc_v1_mc2__instance_id__vpc_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeVPCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change Instance Vpc",
         "tags": [
           "mc2"
         ]
@@ -3794,6 +4309,237 @@
         "summary": "Get Current User Info",
         "tags": [
           "users"
+        ]
+      }
+    },
+    "/v1/vpcs": {
+      "get": {
+        "operationId": "list_vpcs_v1_vpcs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Region",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Vpcs",
+        "tags": [
+          "networking"
+        ]
+      },
+      "post": {
+        "operationId": "create_vpc_v1_vpcs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVPCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Vpc",
+        "tags": [
+          "networking"
+        ]
+      }
+    },
+    "/v1/vpcs/options": {
+      "get": {
+        "operationId": "vpc_options_v1_vpcs_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Vpc Options",
+        "tags": [
+          "networking"
+        ]
+      }
+    },
+    "/v1/vpcs/{vpc_id}": {
+      "delete": {
+        "operationId": "delete_vpc_v1_vpcs__vpc_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vpc_id",
+            "required": true,
+            "schema": {
+              "title": "Vpc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Vpc",
+        "tags": [
+          "networking"
+        ]
+      },
+      "get": {
+        "operationId": "get_vpc_v1_vpcs__vpc_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vpc_id",
+            "required": true,
+            "schema": {
+              "title": "Vpc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Vpc",
+        "tags": [
+          "networking"
+        ]
+      },
+      "patch": {
+        "operationId": "update_vpc_v1_vpcs__vpc_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vpc_id",
+            "required": true,
+            "schema": {
+              "title": "Vpc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVPCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Vpc",
+        "tags": [
+          "networking"
+        ]
+      }
+    },
+    "/v1/vpcs/{vpc_id}/members": {
+      "get": {
+        "operationId": "vpc_members_v1_vpcs__vpc_id__members_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vpc_id",
+            "required": true,
+            "schema": {
+              "title": "Vpc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Vpc Members",
+        "tags": [
+          "networking"
         ]
       }
     }

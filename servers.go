@@ -107,6 +107,46 @@ func (s *ServersService) Resize(ctx context.Context, id, size string) (*ActionRe
 	return s.action(ctx, id, "resize", ResizeMC2Request{Size: size})
 }
 
+// VPCChange is the state of a server's move into, between or out of VPCs (Server.VpcChange).
+type VPCChange struct {
+	To           *string `json:"to"`
+	Error        *string `json:"error"`
+	RebootNeeded bool    `json:"reboot_needed"`
+	Pending      bool    `json:"pending"`
+}
+
+// SetVPC puts the server into a VPC (or moves it), and an empty vpcID takes it out. The server
+// takes the new private address on its next boot, or now with reboot. Wait with WaitVPC.
+func (s *ServersService) SetVPC(ctx context.Context, id, vpcID string, reboot bool) (*VPCChange, error) {
+	body := map[string]any{"vpc_id": nil, "reboot": reboot}
+	if vpcID != "" {
+		body["vpc_id"] = vpcID
+	}
+	return send[VPCChange](ctx, s.c, http.MethodPost, "/v1/mc2"+p(id, "vpc"), body, nil)
+}
+
+// WaitVPC waits until a SetVPC change is no longer pending; a failed change is an *ErrStuck.
+func (s *ServersService) WaitVPC(ctx context.Context, id string, opts *WaitOptions) (*Server, error) {
+	var last *Server
+	err := waitFor(ctx, opts, func(ctx context.Context) (bool, error) {
+		srv, err := s.Get(ctx, id)
+		if err != nil {
+			return false, err
+		}
+		last = srv
+		if srv.VpcChange == nil {
+			return true, nil
+		}
+		ch := *srv.VpcChange
+		if e, _ := ch["error"].(string); e != "" {
+			return false, &ErrStuck{Kind: "server", ID: id, Status: "vpc change failed", Detail: e}
+		}
+		pending, _ := ch["pending"].(bool)
+		return !pending, nil
+	})
+	return last, err
+}
+
 // PrivateKey downloads the platform-made SSH private key of a server created with login_method "key".
 // Prefer account SSH keys (SSHKeys, CreateMC2Request.SshKeyIds): then no private key leaves your machine.
 func (s *ServersService) PrivateKey(ctx context.Context, id string) ([]byte, error) {
