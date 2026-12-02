@@ -54,6 +54,12 @@ type AssignReservedIPRequest struct {
 	ServerId          *string `json:"server_id,omitempty"`
 }
 
+// AttachPVCRequest defines model for AttachPVCRequest.
+type AttachPVCRequest struct {
+	ResourceId   string `json:"resource_id"`
+	ResourceType string `json:"resource_type"`
+}
+
 // AttachVolumeRequest defines model for AttachVolumeRequest.
 type AttachVolumeRequest struct {
 	Name     *string `json:"name,omitempty"`
@@ -120,6 +126,17 @@ type CreateMC2RequestIpType string
 
 // CreateMC2RequestLoginMethod defines model for CreateMC2Request.LoginMethod.
 type CreateMC2RequestLoginMethod string
+
+// CreatePVCRequest defines model for CreatePVCRequest.
+type CreatePVCRequest struct {
+	ClusterId     *string `json:"cluster_id,omitempty"`
+	Mc2InstanceId *string `json:"mc2_instance_id,omitempty"`
+	Name          string  `json:"name"`
+	ProjectId     *string `json:"project_id,omitempty"`
+	Region        *string `json:"region,omitempty"`
+	Size          int     `json:"size"`
+	StorageClass  *string `json:"storage_class,omitempty"`
+}
 
 // CreateProjectRequest defines model for CreateProjectRequest.
 type CreateProjectRequest struct {
@@ -302,6 +319,11 @@ type ResizeMC2Request struct {
 	Size string `json:"size"`
 }
 
+// RestoreBackupRequest defines model for RestoreBackupRequest.
+type RestoreBackupRequest struct {
+	TargetId *string `json:"target_id,omitempty"`
+}
+
 // RuleIn defines model for RuleIn.
 type RuleIn struct {
 	Destinations *[]string `json:"destinations,omitempty"`
@@ -451,6 +473,11 @@ type ListTermOptionsV1Mc2OptionsTermsGetParams struct {
 // ListTermOptionsV1Mc2OptionsTermsGetParamsIpType defines parameters for ListTermOptionsV1Mc2OptionsTermsGet.
 type ListTermOptionsV1Mc2OptionsTermsGetParamsIpType string
 
+// ListPvcsV1MpvcGetParams defines parameters for ListPvcsV1MpvcGet.
+type ListPvcsV1MpvcGetParams struct {
+	ProjectId *string `form:"project_id,omitempty" json:"project_id,omitempty"`
+}
+
 // ListReservedIpsV1ReservedIpsGetParams defines parameters for ListReservedIpsV1ReservedIpsGet.
 type ListReservedIpsV1ReservedIpsGetParams struct {
 	IpAddress *string `form:"ip_address,omitempty" json:"ip_address,omitempty"`
@@ -466,6 +493,9 @@ type ListSshKeysV1SshKeysGetParams struct {
 type ListVpcsV1VpcsGetParams struct {
 	Region *string `form:"region,omitempty" json:"region,omitempty"`
 }
+
+// RestoreBackupV1BackupsBackupIdRestorePostJSONRequestBody defines body for RestoreBackupV1BackupsBackupIdRestorePost for application/json ContentType.
+type RestoreBackupV1BackupsBackupIdRestorePostJSONRequestBody = RestoreBackupRequest
 
 // CreateZoneV1DnsZonesPostJSONRequestBody defines body for CreateZoneV1DnsZonesPost for application/json ContentType.
 type CreateZoneV1DnsZonesPostJSONRequestBody = ZoneIn
@@ -532,6 +562,12 @@ type AttachMc2VolumeV1Mc2InstanceIdVolumesPostJSONRequestBody = AttachVolumeRequ
 
 // ChangeInstanceVpcV1Mc2InstanceIdVpcPostJSONRequestBody defines body for ChangeInstanceVpcV1Mc2InstanceIdVpcPost for application/json ContentType.
 type ChangeInstanceVpcV1Mc2InstanceIdVpcPostJSONRequestBody = ChangeVPCRequest
+
+// CreatePvcV1MpvcPostJSONRequestBody defines body for CreatePvcV1MpvcPost for application/json ContentType.
+type CreatePvcV1MpvcPostJSONRequestBody = CreatePVCRequest
+
+// AttachPvcV1MpvcPvcIdAttachPostJSONRequestBody defines body for AttachPvcV1MpvcPvcIdAttachPost for application/json ContentType.
+type AttachPvcV1MpvcPvcIdAttachPostJSONRequestBody = AttachPVCRequest
 
 // CreateProjectV1ProjectsPostJSONRequestBody defines body for CreateProjectV1ProjectsPost for application/json ContentType.
 type CreateProjectV1ProjectsPostJSONRequestBody = CreateProjectRequest

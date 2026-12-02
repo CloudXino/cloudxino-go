@@ -44,6 +44,24 @@
         "title": "AssignReservedIPRequest",
         "type": "object"
       },
+      "AttachPVCRequest": {
+        "properties": {
+          "resource_id": {
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "resource_type": {
+            "title": "Resource Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id",
+          "resource_type"
+        ],
+        "title": "AttachPVCRequest",
+        "type": "object"
+      },
       "AttachVolumeRequest": {
         "properties": {
           "name": {
@@ -366,6 +384,58 @@
           "size"
         ],
         "title": "CreateMC2Request",
+        "type": "object"
+      },
+      "CreatePVCRequest": {
+        "properties": {
+          "cluster_id": {
+            "nullable": true,
+            "title": "Cluster Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "mc2_instance_id": {
+            "nullable": true,
+            "title": "Mc2 Instance Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "name": {
+            "example": "my-pvc",
+            "title": "Name",
+            "type": "string"
+          },
+          "project_id": {
+            "nullable": true,
+            "title": "Project Id",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "region": {
+            "nullable": true,
+            "title": "Region",
+            "type": "string",
+            "x-omitempty": true
+          },
+          "size": {
+            "example": 10737418240,
+            "minimum": 1.0,
+            "title": "Size",
+            "type": "integer"
+          },
+          "storage_class": {
+            "default": "standard",
+            "example": "standard",
+            "title": "Storage Class",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "required": [
+          "name",
+          "size"
+        ],
+        "title": "CreatePVCRequest",
         "type": "object"
       },
       "CreateProjectRequest": {
@@ -1161,6 +1231,18 @@
         "title": "ResizeMC2Request",
         "type": "object"
       },
+      "RestoreBackupRequest": {
+        "properties": {
+          "target_id": {
+            "nullable": true,
+            "title": "Target Id",
+            "type": "string",
+            "x-omitempty": true
+          }
+        },
+        "title": "RestoreBackupRequest",
+        "type": "object"
+      },
       "RuleIn": {
         "properties": {
           "destinations": {
@@ -1730,6 +1812,173 @@
   },
   "openapi": "3.0.3",
   "paths": {
+    "/v1/backups": {
+      "get": {
+        "operationId": "list_backups_v1_backups_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Backups",
+        "tags": [
+          "backups"
+        ]
+      }
+    },
+    "/v1/backups/{backup_id}": {
+      "delete": {
+        "operationId": "delete_backup_v1_backups__backup_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Backup",
+        "tags": [
+          "backups"
+        ]
+      },
+      "get": {
+        "operationId": "get_backup_v1_backups__backup_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Backup",
+        "tags": [
+          "backups"
+        ]
+      }
+    },
+    "/v1/backups/{backup_id}/download": {
+      "get": {
+        "operationId": "download_backup_v1_backups__backup_id__download_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download Backup",
+        "tags": [
+          "backups"
+        ]
+      }
+    },
+    "/v1/backups/{backup_id}/restore": {
+      "post": {
+        "operationId": "restore_backup_v1_backups__backup_id__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backup_id",
+            "required": true,
+            "schema": {
+              "title": "Backup Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreBackupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Restore Backup",
+        "tags": [
+          "backups"
+        ]
+      }
+    },
     "/v1/dns/zones": {
       "get": {
         "operationId": "list_zones_v1_dns_zones_get",
@@ -3704,6 +3953,216 @@
         "summary": "Change Instance Vpc",
         "tags": [
           "mc2"
+        ]
+      }
+    },
+    "/v1/mpvc": {
+      "get": {
+        "operationId": "list_pvcs_v1_mpvc_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Pvcs",
+        "tags": [
+          "mpvc"
+        ]
+      },
+      "post": {
+        "operationId": "create_pvc_v1_mpvc_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePVCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Pvc",
+        "tags": [
+          "mpvc"
+        ]
+      }
+    },
+    "/v1/mpvc/{pvc_id}": {
+      "delete": {
+        "operationId": "delete_pvc_v1_mpvc__pvc_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pvc_id",
+            "required": true,
+            "schema": {
+              "title": "Pvc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Pvc",
+        "tags": [
+          "mpvc"
+        ]
+      },
+      "get": {
+        "operationId": "get_pvc_v1_mpvc__pvc_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pvc_id",
+            "required": true,
+            "schema": {
+              "title": "Pvc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Pvc",
+        "tags": [
+          "mpvc"
+        ]
+      }
+    },
+    "/v1/mpvc/{pvc_id}/attach": {
+      "post": {
+        "operationId": "attach_pvc_v1_mpvc__pvc_id__attach_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pvc_id",
+            "required": true,
+            "schema": {
+              "title": "Pvc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachPVCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Attach Pvc",
+        "tags": [
+          "mpvc"
+        ]
+      }
+    },
+    "/v1/mpvc/{pvc_id}/detach": {
+      "post": {
+        "operationId": "detach_pvc_v1_mpvc__pvc_id__detach_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pvc_id",
+            "required": true,
+            "schema": {
+              "title": "Pvc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Detach Pvc",
+        "tags": [
+          "mpvc"
         ]
       }
     },
